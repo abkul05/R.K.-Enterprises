@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:rk_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: rk-enterprises-test-secret-key-at-least-64-characters-long-for-hs256-signing
+    expiration-ms: 3600000
+  admin:
+    email: admin@rkenterprises.in
+    password: Admin@12345
+    name: Test Admin
+  razorpay:
+    key-id: ""
+    key-secret: ""
+    webhook-secret: ""
+  groq:
+    api-key: ""
+    model: openai/gpt-oss-120b
+    api-url: https://api.groq.com/openai/v1/chat/completions
