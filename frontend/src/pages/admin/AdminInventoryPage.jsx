@@ -201,7 +201,8 @@ export default function AdminInventoryPage() {
                 <select value={form.categorySlug} onChange={(e) => setForm({ ...form, categorySlug: e.target.value })} className="input-field mt-1">
                   <option value="t-shirts">Men&apos;s T-Shirts</option>
                   <option value="trousers">Men&apos;s Trousers</option>
-                  <option value="zippers">Zippers &amp; Zip-Up Wear</option>
+                  <option value="zippers">Zippers &amp; Zipper Jackets</option>
+                  <option value="office-shoes">Office Wear Shoes</option>
                 </select>
               </div>
               <div>

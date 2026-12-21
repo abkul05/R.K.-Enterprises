@@ -65,7 +65,7 @@ export default function CartCheckoutPage() {
             email: user?.email || '',
             contact: user?.phone || '',
           },
-          theme: { color: '#C2702A' },
+          theme: { color: '#5D4037' },
           handler: async (resp) => {
             try {
               await paymentApi.verify({

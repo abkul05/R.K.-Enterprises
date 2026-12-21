@@ -54,7 +54,7 @@ export default function AdminDashboardPage() {
                 <XAxis dataKey="categoryName" tick={{ fontSize: 12 }} />
                 <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip />
-                <Bar dataKey="totalAvailable" name="Available Units" fill="#C2702A" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="totalAvailable" name="Available Units" fill="#5D4037" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

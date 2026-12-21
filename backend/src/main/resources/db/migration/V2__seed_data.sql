@@ -2,7 +2,8 @@
 INSERT INTO categories (slug, name, description, image_url, display_order) VALUES
 ('t-shirts', 'Men''s T-Shirts', 'Combed cotton, oversized streetwear, and pique polo tees engineered with reinforced stitching for retail and bulk programs.', '/images/cat-tshirts.jpg', 1),
 ('trousers', 'Men''s Trousers', 'Precision-tailored chinos, stretch formal trousers, and heavy-duty ripstop cargos with bar-tack stress reinforcement.', '/images/cat-trousers.jpg', 2),
-('zippers', 'Zippers & Zip-Up Wear', 'Full-zip fleece outerwear plus industrial-grade brass metal and nylon coil zippers with auto-lock sliders.', '/images/cat-zippers.jpg', 3);
+('zippers', 'Zippers & Zipper Jackets', 'Structured cotton twill bomber & utility zipper jackets, full-zip fleece hoodies, plus solid brass metal and nylon coil zippers.', '/images/cat-jackets.jpg', 3),
+('office-shoes', 'Office Wear Shoes', 'Formal men''s derby, oxford, and slip-on executive shoes crafted with cushioned insoles and durable stitched soles for corporate & daily wear.', '/images/cat-shoes.jpg', 4);
 
 -- Seed Products: Men's T-Shirts
 INSERT INTO products (
@@ -188,3 +189,85 @@ INSERT INTO product_variants (id, product_id, variant_sku, size, color, stock_qu
 ('a3333333-3333-3333-3333-333333333301', '33333333-3333-3333-3333-333333333303', 'RK-ZP-C3FL-7IN-BLK', '7 in', 'Jet Black', 680, 0, 80),
 ('a3333333-3333-3333-3333-333333333302', '33333333-3333-3333-3333-333333333303', 'RK-ZP-C3FL-8IN-KHK', '8 in', 'Khaki Beige', 490, 0, 80),
 ('a3333333-3333-3333-3333-333333333303', '33333333-3333-3333-3333-333333333303', 'RK-ZP-C3FL-7IN-NVY', '7 in', 'Navy Blue', 510, 0, 80);
+
+-- Zipper Jackets
+INSERT INTO products (
+    id, category_id, sku, name, description, fabric_type, gsm, fit_or_type, stitch_type,
+    care_instructions, retail_price, bulk_price, moq, lead_time_days, image_url, status
+) VALUES
+(
+    '33333333-3333-3333-3333-333333333304',
+    (SELECT id FROM categories WHERE slug = 'zippers'),
+    'RK-ZP-BJ290',
+    'Cotton Twill Bomber Zipper Jacket',
+    'Tailored men''s bomber jacket crafted from heavy enzyme-washed cotton twill with No.5 antique brass separating zipper, ribbed collar, and deep welt pockets.',
+    '100% Heavy Cotton Twill', 290, 'Bomber Zip Jacket', 'Double-Needle Topstitch & Lined Placket',
+    'Zip closed before cold wash. Line dry.', 1899.00, 1020.00, 20, 10, '/images/cat-jackets.jpg', 'ACTIVE'
+),
+(
+    '33333333-3333-3333-3333-333333333305',
+    (SELECT id FROM categories WHERE slug = 'zippers'),
+    'RK-ZP-UJ310',
+    'Utility Workwear Full-Zip Cotton Jacket',
+    'Structured collared full-zip work jacket built for corporate field teams and everyday layering, with chest patch pocket and heavy brass zipper.',
+    '310 GSM Brushed Cotton Canvas', 310, 'Structured Utility Zip Jacket', 'Bar-Tack Reinforced Pockets & Flat-Fell Seams',
+    'Machine wash cold with similar shades.', 2099.00, 1140.00, 20, 12, '/images/cat-jackets.jpg', 'ACTIVE'
+),
+-- Office Wear Shoes
+(
+    '44444444-4444-4444-4444-444444444401',
+    (SELECT id FROM categories WHERE slug = 'office-shoes'),
+    'RK-SH-DRB1',
+    'Classic Polished Black Derby Office Shoes',
+    'All-day corporate formal derby shoes built with breathable padded insole, anti-slip TPR outsole, and clean stitched apron finish.',
+    'Full-Grain Smooth Leather Upper', NULL, 'Open-Lace Formal Derby', 'Cemented & Side-Stitched Welt',
+    'Wipe clean with dry cloth; polish periodically.', 2199.00, 1240.00, 20, 8, '/images/cat-shoes.jpg', 'ACTIVE'
+),
+(
+    '44444444-4444-4444-4444-444444444402',
+    (SELECT id FROM categories WHERE slug = 'office-shoes'),
+    'RK-SH-OXF2',
+    'Executive Tan Cap-Toe Oxford Formal Shoes',
+    'Closed-lace boardroom Oxford shoes in rich cognac tan, tailored to pair seamlessly with navy, khaki, and charcoal cotton chinos or suits.',
+    'Burnished Leather Upper', NULL, 'Closed-Lace Cap-Toe Oxford', 'Blake-Style Stitched Outsole',
+    'Use cedar shoe trees & neutral cream polish.', 2499.00, 1420.00, 15, 10, '/images/cat-shoes.jpg', 'ACTIVE'
+),
+(
+    '44444444-4444-4444-4444-444444444403',
+    (SELECT id FROM categories WHERE slug = 'office-shoes'),
+    'RK-SH-LOF3',
+    'Espresso Brown Slip-On Penny Loafers',
+    'Smart-casual office slip-on loafers engineered with flexible soft collar and lightweight sole for effortless desk-to-evening comfort.',
+    'Matte Full-Grain Leather Upper', NULL, 'Slip-On Penny Loafer', 'Moc-Toe Hand-Seam Stitching',
+    'Brush dust off; condition leather monthly.', 2299.00, 1290.00, 20, 8, '/images/cat-shoes.jpg', 'ACTIVE'
+);
+
+INSERT INTO product_features (product_id, feature_label, feature_value) VALUES
+('33333333-3333-3333-3333-333333333304', 'Zipper Hardware', 'No.5 Antique Brass separating zip'),
+('33333333-3333-3333-3333-333333333304', 'Inner Lining', 'Breathable cotton-poly poplin'),
+('33333333-3333-3333-3333-333333333305', 'Zipper Spec', 'Two-way antique brass metal zip'),
+('33333333-3333-3333-3333-333333333305', 'Durability', 'Pre-shrunk industrial-grade twill'),
+('44444444-4444-4444-4444-444444444401', 'Insole', 'Memory-foam arch support footbed'),
+('44444444-4444-4444-4444-444444444401', 'Outsole', 'Anti-skid matte TPR rubber sole'),
+('44444444-4444-4444-4444-444444444402', 'Toe Profile', 'Classic rounded cap-toe'),
+('44444444-4444-4444-4444-444444444402', 'Finish', 'Hand-burnished cognac sheen'),
+('44444444-4444-4444-4444-444444444403', 'Entry Style', 'Easy slip-on elastic side gusset'),
+('44444444-4444-4444-4444-444444444403', 'Weight', 'Lightweight (~380g per shoe)');
+
+INSERT INTO product_variants (id, product_id, variant_sku, size, color, stock_quantity, reserved_quantity, low_stock_threshold) VALUES
+('a3333333-3333-3333-3333-333333333401', '33333333-3333-3333-3333-333333333304', 'RK-ZP-BJ290-M-CHR', 'M', 'Charcoal Slate', 74, 0, 15),
+('a3333333-3333-3333-3333-333333333402', '33333333-3333-3333-3333-333333333304', 'RK-ZP-BJ290-L-CHR', 'L', 'Charcoal Slate', 92, 0, 15),
+('a3333333-3333-3333-3333-333333333403', '33333333-3333-3333-3333-333333333304', 'RK-ZP-BJ290-XL-OLV', 'XL', 'Olive Twill', 58, 0, 15),
+('a3333333-3333-3333-3333-333333333501', '33333333-3333-3333-3333-333333333305', 'RK-ZP-UJ310-M-OLV', 'M', 'Army Olive', 65, 0, 15),
+('a3333333-3333-3333-3333-333333333502', '33333333-3333-3333-3333-333333333305', 'RK-ZP-UJ310-L-OLV', 'L', 'Army Olive', 80, 0, 15),
+('a3333333-3333-3333-3333-333333333503', '33333333-3333-3333-3333-333333333305', 'RK-ZP-UJ310-XL-BRN', 'XL', 'Espresso Brown', 19, 0, 15),
+('a4444444-4444-4444-4444-444444444101', '44444444-4444-4444-4444-444444444401', 'RK-SH-DRB1-UK7-BLK', 'UK 7', 'Classic Black', 48, 0, 10),
+('a4444444-4444-4444-4444-444444444102', '44444444-4444-4444-4444-444444444401', 'RK-SH-DRB1-UK8-BLK', 'UK 8', 'Classic Black', 64, 0, 12),
+('a4444444-4444-4444-4444-444444444103', '44444444-4444-4444-4444-444444444401', 'RK-SH-DRB1-UK9-BLK', 'UK 9', 'Classic Black', 56, 0, 12),
+('a4444444-4444-4444-4444-444444444104', '44444444-4444-4444-4444-444444444401', 'RK-SH-DRB1-UK10-BLK', 'UK 10', 'Classic Black', 12, 0, 10),
+('a4444444-4444-4444-4444-444444444201', '44444444-4444-4444-4444-444444444402', 'RK-SH-OXF2-UK7-TAN', 'UK 7', 'Cognac Tan', 36, 0, 8),
+('a4444444-4444-4444-4444-444444444202', '44444444-4444-4444-4444-444444444402', 'RK-SH-OXF2-UK8-TAN', 'UK 8', 'Cognac Tan', 52, 0, 10),
+('a4444444-4444-4444-4444-444444444203', '44444444-4444-4444-4444-444444444402', 'RK-SH-OXF2-UK9-TAN', 'UK 9', 'Cognac Tan', 44, 0, 10),
+('a4444444-4444-4444-4444-444444444301', '44444444-4444-4444-4444-444444444403', 'RK-SH-LOF3-UK7-ESP', 'UK 7', 'Espresso Brown', 40, 0, 10),
+('a4444444-4444-4444-4444-444444444302', '44444444-4444-4444-4444-444444444403', 'RK-SH-LOF3-UK8-ESP', 'UK 8', 'Espresso Brown', 58, 0, 10),
+('a4444444-4444-4444-4444-444444444303', '44444444-4444-4444-4444-444444444403', 'RK-SH-LOF3-UK9-ESP', 'UK 9', 'Espresso Brown', 46, 0, 10);

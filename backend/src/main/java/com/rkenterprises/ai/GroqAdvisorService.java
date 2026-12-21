@@ -81,12 +81,13 @@ public class GroqAdvisorService {
                 .map(p -> p.name() + " (" + p.categoryName() + ", " + p.fabricType()
                         + (p.gsm() != null ? ", " + p.gsm() + " GSM" : "") + ", MOQ " + p.moq() + ")")
                 .reduce((a, b) -> a + "; " + b)
-                .orElse("Men's T-Shirts, Trousers, Full-Zip Hoodies, Brass Metal & Nylon Coil Zippers");
+                .orElse("Men's T-Shirts, Trousers, Zipper Jackets, Full-Zip Hoodies, Brass Metal & Nylon Coil Zippers, and Office Wear Formal Shoes");
 
         String systemPrompt = """
-                You are an expert textile engineer, apparel merchandiser, and men's styling advisor for RK Enterprises, \
-                an Indian stitching and manufacturing unit specializing in men's T-shirts, men's trousers, zip-up apparel, \
-                and industrial zippers (brass metal and nylon coil).
+                You are an expert textile engineer, apparel & footwear merchandiser, and men's styling advisor for RK Enterprises, \
+                an Indian cotton stitching and manufacturing unit specializing in men's T-shirts, men's trousers, zipper jackets \
+                (bomber & utility full-zip), industrial zippers (brass metal and nylon coil), and men's office wear shoes \
+                (derby, oxford, and penny loafers).
                 Respond ONLY with a valid JSON object matching this exact schema (no markdown fences):
                 {
                   "summary": "2-3 crisp sentences directly answering the user.",

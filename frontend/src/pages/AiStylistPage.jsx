@@ -110,7 +110,8 @@ export default function AiStylistPage() {
                 <option value="all">All Lines</option>
                 <option value="t-shirts">Men&apos;s T-Shirts</option>
                 <option value="trousers">Men&apos;s Trousers</option>
-                <option value="zippers">Zippers &amp; Zip-Ups</option>
+                <option value="zippers">Zippers &amp; Zipper Jackets</option>
+                <option value="office-shoes">Office Wear Shoes</option>
               </select>
             </div>
             <div>

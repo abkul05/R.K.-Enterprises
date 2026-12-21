@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
 import ProductDetailPage from './pages/ProductDetailPage';
+import ClientsPage from './pages/ClientsPage';
 import BulkQuotePage from './pages/BulkQuotePage';
 import AiStylistPage from './pages/AiStylistPage';
 import CartCheckoutPage from './pages/CartCheckoutPage';
@@ -30,6 +31,7 @@ export default function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/catalog" element={<CatalogPage />} />
                 <Route path="/products/:id" element={<ProductDetailPage />} />
+                <Route path="/clients" element={<ClientsPage />} />
                 <Route path="/bulk-quote" element={<BulkQuotePage />} />
                 <Route path="/ai-advisor" element={<AiStylistPage />} />
                 <Route path="/cart" element={<CartCheckoutPage />} />

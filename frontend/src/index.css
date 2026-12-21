@@ -5,31 +5,44 @@
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #F8F7F4;
-    color: #14181F;
+    background-color: #F7F3EE;
+    color: #2C1D18;
   }
 }
 
+/* Signature split espresso & roasted caramel accent bar */
+.rk-accent-bar {
+  background: linear-gradient(
+    90deg,
+    #3B251E 0%,
+    #3B251E 49.2%,
+    transparent 49.2%,
+    transparent 50.8%,
+    #8D5B3C 50.8%,
+    #8D5B3C 100%
+  );
+}
+
 .spec-pill {
-  @apply inline-flex items-center rounded-md border border-stoneborder bg-canvas px-2 py-0.5 font-mono text-[11px] font-medium text-slateink;
+  @apply inline-flex items-center rounded-md border border-stoneborder bg-coffee-cream px-2 py-0.5 font-mono text-[11px] font-medium text-slateink;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-coffee-dark px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-coffee-deep disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-brass {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brass px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brass-dark disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-coffee-medium px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-coffee disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-stoneborder bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-stoneborder bg-white px-4 py-2.5 text-sm font-semibold text-coffee-dark transition hover:border-coffee/35 hover:bg-coffee-light/70 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .card {
-  @apply rounded-xl border border-stoneborder bg-surface;
+  @apply rounded-2xl border border-stoneborder bg-surface shadow-card;
 }
 
 .input-field {
-  @apply w-full rounded-lg border border-stoneborder bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/20;
+  @apply w-full rounded-lg border border-stoneborder bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-[#9B877D] focus:border-coffee focus:outline-none focus:ring-2 focus:ring-coffee/15;
 }
