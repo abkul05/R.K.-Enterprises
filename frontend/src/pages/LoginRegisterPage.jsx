@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Shield } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
 import { useAuth } from '../context/AuthContext';
 import { extractErrorMessage } from '../utils/format';
@@ -31,7 +32,11 @@ export default function LoginRegisterPage() {
         mode === 'login'
           ? await login(form.email, form.password)
           : await register(form);
-      navigate(user.role === 'ADMIN' && from === '/' ? '/admin' : from, { replace: true });
+      if (user.role === 'ADMIN') {
+        navigate('/admin', { replace: true });
+      } else {
+        navigate(from === '/admin' ? '/' : from, { replace: true });
+      }
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
@@ -53,29 +58,29 @@ export default function LoginRegisterPage() {
               type="button"
               onClick={() => { setMode('login'); setError(''); }}
               className={`flex-1 rounded-lg py-2 text-xs font-bold transition ${
-                mode === 'login' ? 'bg-white text-rknavy-dark shadow-sm' : 'text-slateink'
+                mode === 'login' ? 'bg-white text-coffee-dark shadow-sm' : 'text-slateink'
               }`}
             >
-              Sign In
+              Buyer Sign In
             </button>
             <button
               type="button"
               onClick={() => { setMode('register'); setError(''); }}
               className={`flex-1 rounded-lg py-2 text-xs font-bold transition ${
-                mode === 'register' ? 'bg-white text-rknavy-dark shadow-sm' : 'text-slateink'
+                mode === 'register' ? 'bg-white text-coffee-dark shadow-sm' : 'text-slateink'
               }`}
             >
-              Create Buyer Account
+              Create Account
             </button>
           </div>
 
-          <h1 className="mt-6 text-2xl font-extrabold text-rknavy-dark">
-            {mode === 'login' ? 'Welcome back' : 'Partner with RK Enterprises'}
+          <h1 className="mt-6 text-2xl font-extrabold text-coffee-dark">
+            {mode === 'login' ? 'Customer & B2B Sign In' : 'Create Buyer Account'}
           </h1>
           <p className="mt-1 text-xs text-slateink">
             {mode === 'login'
-              ? 'Sign in to place retail/bulk orders, pay via Razorpay, or manage inventory.'
-              : 'Add optional firm and GSTIN details for B2B wholesale billing.'}
+              ? 'Access your orders, track production status, and request bulk quotes.'
+              : 'Add optional company & GSTIN details to unlock seamless B2B billing.'}
           </p>
 
           {error && (
@@ -154,12 +159,18 @@ export default function LoginRegisterPage() {
             )}
 
             <button type="submit" disabled={submitting} className="btn-primary w-full py-2.5">
-              {submitting ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+              {submitting ? 'Please wait...' : mode === 'login' ? 'Sign In to Store' : 'Create Buyer Account'}
             </button>
           </form>
 
-          <div className="mt-5 rounded-xl border border-rknavy/15 bg-rknavy-light/50 p-3 text-[11px] text-rknavy-dark">
-            <strong>Local Dev Admin:</strong> <code className="font-mono">admin@rkenterprises.in</code> / <code className="font-mono">Admin@12345</code>
+          <div className="mt-6 border-t border-stoneborder pt-4 text-center">
+            <Link
+              to="/admin/login"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slateink transition hover:text-coffee-dark"
+            >
+              <Shield className="h-3.5 w-3.5" />
+              RK Enterprises Staff? Open Admin Portal →
+            </Link>
           </div>
         </div>
       </div>

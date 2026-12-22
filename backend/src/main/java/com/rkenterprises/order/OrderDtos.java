@@ -99,6 +99,8 @@ public final class OrderDtos {
             String targetDeliveryDate,
             BigDecimal quotedUnitPrice,
             String adminNotes,
+            String attachmentFilename,
+            boolean hasAttachment,
             String status,
             Instant createdAt,
             Instant updatedAt

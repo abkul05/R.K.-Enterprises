@@ -9,9 +9,15 @@ import com.rkenterprises.user.User;
 import com.rkenterprises.user.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.Year;
 import java.util.*;
 
@@ -302,14 +308,88 @@ public class OrderService {
         );
     }
 
+    private static final Path QUOTE_UPLOAD_DIR = Paths.get("uploads", "quotes");
+    private static final Set<String> ALLOWED_EXTENSIONS = Set.of(
+            ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".png", ".jpg", ".jpeg"
+    );
+
+    @Transactional
+    public OrderDtos.QuoteDto attachFileToQuote(UUID quoteId, MultipartFile file) {
+        if (file == null || file.isEmpty()) {
+            throw ApiException.badRequest("Please choose a file to upload");
+        }
+        String originalName = file.getOriginalFilename() == null ? "quotation.pdf" : Paths.get(file.getOriginalFilename()).getFileName().toString();
+        String lower = originalName.toLowerCase();
+        boolean allowed = ALLOWED_EXTENSIONS.stream().anyMatch(lower::endsWith);
+        if (!allowed) {
+            throw ApiException.badRequest("Unsupported file type. Upload PDF, DOC/DOCX, XLS/XLSX, PNG, or JPG.");
+        }
+
+        CustomQuoteRequest q = quoteRepository.findById(quoteId)
+                .orElseThrow(() -> ApiException.notFound("Quote request not found"));
+
+        try {
+            Files.createDirectories(QUOTE_UPLOAD_DIR);
+            // Delete previous uploaded file if replacing
+            if (q.getAttachmentPath() != null && !q.getAttachmentPath().isBlank()) {
+                Files.deleteIfExists(Paths.get(q.getAttachmentPath()));
+            }
+            String safeName = originalName.replaceAll("[^a-zA-Z0-9._-]", "_");
+            Path target = QUOTE_UPLOAD_DIR.resolve(quoteId + "-" + safeName).normalize();
+            if (!target.startsWith(QUOTE_UPLOAD_DIR.normalize())) {
+                throw ApiException.badRequest("Invalid file path");
+            }
+            Files.copy(file.getInputStream(), target, StandardCopyOption.REPLACE_EXISTING);
+
+            q.setAttachmentFilename(originalName);
+            q.setAttachmentContentType(file.getContentType() != null ? file.getContentType() : "application/octet-stream");
+            q.setAttachmentPath(target.toString());
+            if ("OPEN".equalsIgnoreCase(q.getStatus())) {
+                q.setStatus("QUOTED");
+            }
+            return toQuoteDto(quoteRepository.save(q));
+        } catch (IOException ex) {
+            throw new RuntimeException("Failed to save uploaded quotation file: " + ex.getMessage(), ex);
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public QuoteAttachment loadQuoteAttachment(UUID quoteId, UUID requesterId, Role requesterRole) {
+        CustomQuoteRequest q = quoteRepository.findById(quoteId)
+                .orElseThrow(() -> ApiException.notFound("Quote request not found"));
+        if (requesterRole != Role.ADMIN && !q.getUser().getId().equals(requesterId)) {
+            throw ApiException.forbidden("You do not have permission to download this file");
+        }
+        if (q.getAttachmentPath() == null || q.getAttachmentPath().isBlank()) {
+            throw ApiException.notFound("No file has been uploaded for this quotation yet");
+        }
+        Path path = Paths.get(q.getAttachmentPath());
+        if (!Files.exists(path)) {
+            throw ApiException.notFound("Uploaded quotation file was not found on server");
+        }
+        try {
+            return new QuoteAttachment(
+                    q.getAttachmentFilename() != null ? q.getAttachmentFilename() : "quotation.pdf",
+                    q.getAttachmentContentType() != null ? q.getAttachmentContentType() : "application/octet-stream",
+                    Files.readAllBytes(path)
+            );
+        } catch (IOException ex) {
+            throw new RuntimeException("Failed to read uploaded quotation file: " + ex.getMessage(), ex);
+        }
+    }
+
+    public record QuoteAttachment(String filename, String contentType, byte[] bytes) {}
+
     public OrderDtos.QuoteDto toQuoteDto(CustomQuoteRequest q) {
+        boolean hasAttachment = q.getAttachmentPath() != null && !q.getAttachmentPath().isBlank();
         return new OrderDtos.QuoteDto(
                 q.getId(), q.getUser().getName(), q.getUser().getEmail(), q.getUser().getCompanyName(),
                 q.getProduct() != null ? q.getProduct().getId() : null,
                 q.getProduct() != null ? q.getProduct().getName() : null,
                 q.getCategorySlug(), q.getTitle(), q.getRequestedQty(), q.getTargetFabric(),
                 q.getCustomSpecs(), q.getTargetDeliveryDate(), q.getQuotedUnitPrice(),
-                q.getAdminNotes(), q.getStatus(), q.getCreatedAt(), q.getUpdatedAt()
+                q.getAdminNotes(), q.getAttachmentFilename(), hasAttachment,
+                q.getStatus(), q.getCreatedAt(), q.getUpdatedAt()
         );
     }
 

@@ -184,6 +184,121 @@ class RkEnterprisesIntegrationTest {
         assertThat(razorpayService.verifyHmacSha256(payload, "tampered_sig", secret)).isFalse();
     }
 
+    @Test
+    void quotationPdfFlow_adminQuotes_ownerAndAdminDownloadPdf_otherCustomerBlocked() throws Exception {
+        String adminToken = loginAndGetToken("admin@rkenterprises.in", "Admin@12345");
+
+        // Register Owner Customer
+        String ownerRes = mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "name": "Ravi Textiles",
+                                  "email": "ravi@textiles.in",
+                                  "password": "Password@123",
+                                  "companyName": "Ravi Textiles Pvt Ltd",
+                                  "gstNumber": "27AAACR1234A1Z5"
+                                }
+                                """))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        String ownerToken = objectMapper.readTree(ownerRes).path("token").asText();
+
+        // Register Another Customer
+        String otherRes = mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "name": "Other Buyer",
+                                  "email": "other@buyer.in",
+                                  "password": "Password@123"
+                                }
+                                """))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        String otherToken = objectMapper.readTree(otherRes).path("token").asText();
+
+        // Customer submits quote inquiry
+        String quoteRes = mockMvc.perform(post("/api/quotes")
+                        .header("Authorization", "Bearer " + ownerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "categorySlug": "t-shirts",
+                                  "title": "250 Custom Cotton Polo T-Shirts",
+                                  "requestedQty": 250,
+                                  "targetFabric": "240 GSM Cotton Pique",
+                                  "customSpecs": "Chest embroidery logo, sizes M-XL"
+                                }
+                                """))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        String quoteId = objectMapper.readTree(quoteRes).path("id").asText();
+
+        // Admin responds with unit rate and notes
+        mockMvc.perform(patch("/api/admin/quotes/" + quoteId)
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "status": "QUOTED",
+                                  "quotedUnitPrice": 410.00,
+                                  "adminNotes": "Lead time 10 days. 50% advance on confirmation."
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("QUOTED"));
+
+        // Owner downloads valid PDF
+        byte[] ownerPdf = mockMvc.perform(get("/api/quotes/" + quoteId + "/pdf")
+                        .header("Authorization", "Bearer " + ownerToken))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Type", MediaType.APPLICATION_PDF_VALUE))
+                .andReturn().getResponse().getContentAsByteArray();
+        assertThat(new String(ownerPdf, 0, 5, StandardCharsets.US_ASCII)).isEqualTo("%PDF-");
+
+        // Admin downloads valid PDF
+        byte[] adminPdf = mockMvc.perform(get("/api/quotes/" + quoteId + "/pdf")
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray();
+        assertThat(adminPdf.length).isGreaterThan(1000);
+
+        // Other customer blocked with 403
+        mockMvc.perform(get("/api/quotes/" + quoteId + "/pdf")
+                        .header("Authorization", "Bearer " + otherToken))
+                .andExpect(status().isForbidden());
+
+        // Admin uploads their own quotation PDF from device
+        org.springframework.mock.web.MockMultipartFile uploadFile =
+                new org.springframework.mock.web.MockMultipartFile(
+                        "file",
+                        "RK-Custom-Quote.pdf",
+                        MediaType.APPLICATION_PDF_VALUE,
+                        ownerPdf
+                );
+
+        mockMvc.perform(multipart("/api/admin/quotes/" + quoteId + "/attachment")
+                        .file(uploadFile)
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.hasAttachment").value(true))
+                .andExpect(jsonPath("$.attachmentFilename").value("RK-Custom-Quote.pdf"));
+
+        // Owner downloads the exact uploaded file
+        byte[] downloaded = mockMvc.perform(get("/api/quotes/" + quoteId + "/attachment")
+                        .header("Authorization", "Bearer " + ownerToken))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Type", MediaType.APPLICATION_PDF_VALUE))
+                .andReturn().getResponse().getContentAsByteArray();
+        assertThat(downloaded).isEqualTo(ownerPdf);
+
+        // Other customer cannot download the uploaded file
+        mockMvc.perform(get("/api/quotes/" + quoteId + "/attachment")
+                        .header("Authorization", "Bearer " + otherToken))
+                .andExpect(status().isForbidden());
+    }
+
     private String loginAndGetToken(String email, String password) throws Exception {
         String body = mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)

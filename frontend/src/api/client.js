@@ -38,6 +38,32 @@ export const orderApi = {
 export const quoteApi = {
   create: (payload) => apiClient.post('/quotes', payload).then((r) => r.data),
   myQuotes: () => apiClient.get('/quotes/my').then((r) => r.data),
+  downloadPdf: async (id) => {
+    const res = await apiClient.get(`/quotes/${id}/pdf`, { responseType: 'blob' });
+    const refNo = `RK-QT-${String(id).slice(0, 8).toUpperCase()}.pdf`;
+    const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', refNo);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+    return refNo;
+  },
+  downloadAttachment: async (id, filename) => {
+    const res = await apiClient.get(`/quotes/${id}/attachment`, { responseType: 'blob' });
+    const safeName = filename || `RK-Quotation-${String(id).slice(0, 8).toUpperCase()}.pdf`;
+    const url = window.URL.createObjectURL(res.data);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', safeName);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+    return safeName;
+  },
 };
 
 export const paymentApi = {
@@ -67,4 +93,13 @@ export const adminApi = {
     apiClient.patch(`/admin/orders/${id}/status`, { status }).then((r) => r.data),
   quotes: () => apiClient.get('/admin/quotes').then((r) => r.data),
   respondQuote: (id, payload) => apiClient.patch(`/admin/quotes/${id}`, payload).then((r) => r.data),
+  uploadQuoteAttachment: (id, file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return apiClient
+      .post(`/admin/quotes/${id}/attachment`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      .then((r) => r.data);
+  },
 };

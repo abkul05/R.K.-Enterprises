@@ -17,19 +17,26 @@ public final class AiDtos {
             @Size(max = 80) String categorySlug,
             @Size(max = 80) String occasion,
             @Size(max = 80) String season,
-            @Size(max = 30) String orderType
+            @Size(max = 30) String orderType,
+            @Size(max = 100) String buyerName,
+            @Size(max = 100) String cityOrClimate,
+            Integer quantity,
+            @Size(max = 100) String budgetNote
     ) {}
 
     public record AiSuggestResponse(
             String mode,
             String model,
+            String greetingLine,
             String summary,
             List<String> recommendedFabrics,
             String gsmGuidance,
+            String watchOutFor,
             List<String> stitchingFeatures,
             List<String> stylingPairings,
             String careAndDurability,
             String bulkManufacturingTip,
+            String closingNote,
             List<CatalogDtos.ProductDto> matchedProducts
     ) {}
 }

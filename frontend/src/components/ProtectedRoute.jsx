@@ -7,14 +7,15 @@ export default function ProtectedRoute({ children, requireAdmin = false }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-sm text-slateink">
+      <div className="flex min-h-[60vh] items-center justify-center text-sm text-slateink">
         Verifying session...
       </div>
     );
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/auth" state={{ from: location.pathname }} replace />;
+    const loginPath = requireAdmin ? '/admin/login' : '/auth';
+    return <Navigate to={loginPath} state={{ from: location.pathname }} replace />;
   }
 
   if (requireAdmin && !isAdmin) {

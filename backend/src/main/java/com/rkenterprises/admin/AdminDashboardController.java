@@ -102,4 +102,11 @@ public class AdminDashboardController {
             @Valid @RequestBody OrderDtos.QuoteRespondRequest request) {
         return orderService.respondToQuote(id, request);
     }
+
+    @PostMapping(value = "/quotes/{id}/attachment", consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE)
+    public OrderDtos.QuoteDto uploadQuoteAttachment(
+            @PathVariable UUID id,
+            @RequestParam("file") org.springframework.web.multipart.MultipartFile file) {
+        return orderService.attachFileToQuote(id, file);
+    }
 }

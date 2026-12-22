@@ -5,6 +5,7 @@
 # Java / Maven
 backend/target/
 backend/data/
+backend/uploads/
 backend/.mvn/wrapper/maven-wrapper.jar
 *.class
 *.log
