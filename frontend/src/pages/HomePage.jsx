@@ -44,7 +44,7 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left Copy & CTAs */}
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/30 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-100 backdrop-blur">
                 <span className="h-2 w-2 rounded-full bg-amber-300" />
                 Pure Cotton Stitching &amp; Apparel Unit
@@ -82,51 +82,59 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right-Hand Founders Contact Card */}
-            <aside className="lg:col-span-4">
-              <div className="rounded-2xl border border-amber-100/20 bg-[#FAF6F1]/95 p-6 text-ink shadow-2xl backdrop-blur">
+            {/* Right-Hand Founders Contact Card (single horizontal row) */}
+            <aside className="lg:col-span-5">
+              <div className="rounded-2xl border border-amber-100/20 bg-[#FAF6F1]/95 p-5 text-ink shadow-2xl backdrop-blur">
                 <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-coffee-medium">
                   Our Founders
                 </div>
                 <div className="rk-accent-bar mt-2 mb-4 h-1 w-20 rounded-full" />
 
-                <div className="space-y-3.5">
-                  <div className="flex items-center gap-3.5 rounded-xl border border-stoneborder bg-white p-3.5 shadow-sm">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-coffee-dark text-sm font-extrabold text-white">
-                      RK
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="flex flex-col items-start rounded-xl border border-stoneborder bg-white p-3.5 shadow-sm">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-coffee-dark text-xs font-extrabold text-white">
+                        BK
+                      </div>
+                      <div className="min-w-0">
+                        <div className="whitespace-nowrap text-[13px] font-extrabold text-coffee-dark">
+                          Bipin Kulkarni
+                        </div>
+                        <div className="text-[10px] font-medium text-slateink">Co-Founder</div>
+                      </div>
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-extrabold text-coffee-dark">Ravindra Kulkarni</div>
-                      <div className="text-[11px] font-medium text-slateink">Founder</div>
-                      <a
-                        href="tel:+918087769711"
-                        className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-coffee-medium hover:text-coffee-dark"
-                      >
-                        <Phone className="h-3.5 w-3.5" />
-                        8087769711
-                      </a>
-                    </div>
+                    <a
+                      href="tel:+919890756204"
+                      className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-coffee-medium hover:text-coffee-dark"
+                    >
+                      <Phone className="h-3.5 w-3.5" />
+                      9890756204
+                    </a>
                   </div>
 
-                  <div className="flex items-center gap-3.5 rounded-xl border border-stoneborder bg-white p-3.5 shadow-sm">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-coffee-medium text-sm font-extrabold text-white">
-                      BK
+                  <div className="flex flex-col items-start rounded-xl border border-stoneborder bg-white p-3.5 shadow-sm">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-coffee-medium text-xs font-extrabold text-white">
+                        RK
+                      </div>
+                      <div className="min-w-0">
+                        <div className="whitespace-nowrap text-[13px] font-extrabold text-coffee-dark">
+                          Ravindra Kulkarni
+                        </div>
+                        <div className="text-[10px] font-medium text-slateink">Founder</div>
+                      </div>
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-extrabold text-coffee-dark">Bipin Kulkarni</div>
-                      <div className="text-[11px] font-medium text-slateink">Co-Founder</div>
-                      <a
-                        href="tel:+919890756204"
-                        className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-coffee-medium hover:text-coffee-dark"
-                      >
-                        <Phone className="h-3.5 w-3.5" />
-                        9890756204
-                      </a>
-                    </div>
+                    <a
+                      href="tel:+918087769711"
+                      className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-coffee-medium hover:text-coffee-dark"
+                    >
+                      <Phone className="h-3.5 w-3.5" />
+                      8087769711
+                    </a>
                   </div>
                 </div>
 
-                <p className="mt-4 text-center text-[11px] font-medium text-slateink">
+                <p className="mt-3.5 text-center text-[11px] font-medium text-slateink">
                   Direct contact for bulk &amp; custom stitching inquiries
                 </p>
               </div>
